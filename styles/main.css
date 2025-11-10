@@ -1,0 +1,27 @@
+/* Token Distance Display Styles */
+
+/* Custom styles for the module */
+.token-distance-display {
+    pointer-events: none;
+    z-index: 1000;
+}
+
+/* Styles for module settings */
+.token-distance-settings {
+    padding: 10px;
+}
+
+.token-distance-settings label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.token-distance-settings input,
+.token-distance-settings select {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+}

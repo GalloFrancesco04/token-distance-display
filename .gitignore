@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.vscode/
+.env
+.DS_Store
+Thumbs.db
+*.log
+*.tgz
+.idea/
+*.sublime-project
+*.sublime-workspace
+Desktop.ini
+~$*

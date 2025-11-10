@@ -1,0 +1,31 @@
+{
+  "token-distance-display": {
+    "settings": {
+      "enabled": {
+        "name": "Enable distance display",
+        "hint": "Enable or disable distance display between tokens"
+      },
+      "units": {
+        "name": "Units",
+        "hint": "Measurement unit to display",
+        "choices": {
+          "ft": "Feet",
+          "m": "Meters",
+          "sq": "Squares"
+        }
+      },
+      "labelPosition": {
+        "name": "Label position",
+        "hint": "Display the distance above or below the target token",
+        "choices": {
+          "above": "Above",
+          "below": "Below"
+        }
+      },
+      "fontSize": {
+        "name": "Font size",
+        "hint": "Size of the text shown above/below the token"
+      }
+    }
+  }
+}

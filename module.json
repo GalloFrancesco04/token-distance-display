@@ -1,0 +1,35 @@
+{
+  "id": "token-distance-display",
+  "title": "Token Distance Display",
+  "description": "Show the distance between the selected token and any hovered token on the canvas",
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13"
+  },
+  "authors": [
+    {
+      "name": "GalloFrancesco04",
+      "url": "https://github.com/GalloFrancesco04"
+    }
+  ],
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "styles": [
+    "styles/main.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/it.json"
+    }
+  ],
+  "url": "",
+  "manifest": "",
+  "download": "",
+  "license": "LICENSE",
+  "readme": "README.md",
+  "media": []
+}
