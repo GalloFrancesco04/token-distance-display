@@ -1,5 +1,12 @@
-// Token Distance Display Module
-// Shows distance between selected token and hovered tokens
+/**
+ * Token Distance Display Module
+ * Shows the distance between the selected token and any hovered token on the canvas.
+ * Includes support for 3D distance calculation with elevation.
+ *
+ * @module TokenDistanceDisplay
+ * @author GalloFrancesco04
+ * @version 1.0.0
+ */
 
 class TokenDistanceDisplay {
   constructor() {
@@ -305,7 +312,7 @@ class TokenDistanceDisplay {
    * Show distance above/below target token
    * @param {Token} targetToken - Token to show distance on
    */
-   
+
   showDistance(targetToken) {
     if (!this.selectedToken || !targetToken) return;
     this._lastTargetToken = targetToken;
@@ -376,10 +383,14 @@ class TokenDistanceDisplay {
   }
 }
 
-// Initialize module when Foundry is ready
+/**
+ * Initialize module when Foundry is ready
+ */
 Hooks.once("ready", () => {
+  console.log("Token Distance Display | Initializing module v1.0.0");
   window.tokenDistanceDisplay = new TokenDistanceDisplay();
   window.tokenDistanceDisplay.init();
+
   // Load current settings
   try {
     window.tokenDistanceDisplay.labelPosition = game.settings.get(
@@ -388,13 +399,18 @@ Hooks.once("ready", () => {
     );
     window.tokenDistanceDisplay.fontSize =
       Number(game.settings.get("token-distance-display", "fontSize")) || 16;
-  } catch (e) {}
+  } catch (e) {
+    console.warn("Token Distance Display | Error loading settings:", e);
+  }
 });
 
-// Clean up when changing scenes
+/**
+ * Clean up when changing scenes
+ */
 Hooks.on("canvasReady", () => {
   if (window.tokenDistanceDisplay) {
     window.tokenDistanceDisplay.hideDistanceLabel();
     window.tokenDistanceDisplay.selectedToken = null;
+    console.log("Token Distance Display | Canvas ready, state reset");
   }
 });
