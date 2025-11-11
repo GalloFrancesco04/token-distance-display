@@ -1,7 +1,6 @@
 /**
  * Token Distance Display Module
  * Shows the distance between the selected token and any hovered token on the canvas.
- * Includes support for 3D distance calculation with elevation.
  *
  * @module TokenDistanceDisplay
  * @author GalloFrancesco04
@@ -74,9 +73,7 @@ class TokenDistanceDisplay {
     this.registerSettings();
   }
 
-  /**
-   * Register module settings
-   */
+  //Register module settings
   registerSettings() {
     game.settings.register("token-distance-display", "enabled", {
       name: "Enable distance display",
@@ -317,13 +314,48 @@ class TokenDistanceDisplay {
     if (!this.selectedToken || !targetToken) return;
     this._lastTargetToken = targetToken;
 
-    // Manual calculation of horizontal distance (pixel -> ft)
+    const gridSize = canvas.grid.size || 100;
+    const gridDistance = canvas.scene.grid.distance || 5;
+
+    // Calculate distance between token centers
     const dx = targetToken.center.x - this.selectedToken.center.x;
     const dy = targetToken.center.y - this.selectedToken.center.y;
     const pixelDistance = Math.sqrt(dx * dx + dy * dy);
-    const gridSize = canvas.grid.size || 100;
-    const gridDistance = canvas.scene.grid.distance || 5;
-    const horizontalDistance = (pixelDistance / gridSize) * gridDistance;
+
+    // Convert to grid distance
+    let centerToCenter = (pixelDistance / gridSize) * gridDistance;
+
+    // Get token sizes (in grid units)
+    const size1 = Math.max(
+      this.selectedToken.document.width || 1,
+      this.selectedToken.document.height || 1
+    );
+    const size2 = Math.max(
+      targetToken.document.width || 1,
+      targetToken.document.height || 1
+    );
+
+    // Calculate distance from edge to edge by subtracting half the size of each token
+    // This gives us the distance between the nearest edges (the gap)
+    const edgeDistance =
+      centerToCenter - (size1 / 2) * gridDistance - (size2 / 2) * gridDistance;
+
+    // For D&D 5e style measurement: gap + 1 grid square to enter the target's space
+    // This gives consistent measurement regardless of token sizes
+    const horizontalDistance = Math.max(0, edgeDistance + gridDistance);
+
+    console.log(
+      "Token Distance Display | Center-to-center:",
+      centerToCenter,
+      "Size1:",
+      size1,
+      "Size2:",
+      size2,
+      "Edge distance:",
+      edgeDistance,
+      "Final distance:",
+      horizontalDistance
+    );
 
     // Calculate vertical distance (elevation)
     const elevation1 = this.getTokenElevation(this.selectedToken);
@@ -371,9 +403,7 @@ class TokenDistanceDisplay {
     this._repositionLabel();
   }
 
-  /**
-   * Hide distance label
-   */
+  // Hide distance label
   hideDistanceLabel() {
     if (this.distanceLabel) {
       canvas.interface.removeChild(this.distanceLabel);
@@ -383,9 +413,7 @@ class TokenDistanceDisplay {
   }
 }
 
-/**
- * Initialize module when Foundry is ready
- */
+// Initialize module when Foundry is ready
 Hooks.once("ready", () => {
   console.log("Token Distance Display | Initializing module v1.0.0");
   window.tokenDistanceDisplay = new TokenDistanceDisplay();
@@ -404,9 +432,7 @@ Hooks.once("ready", () => {
   }
 });
 
-/**
- * Clean up when changing scenes
- */
+//Clean up when changing scenes
 Hooks.on("canvasReady", () => {
   if (window.tokenDistanceDisplay) {
     window.tokenDistanceDisplay.hideDistanceLabel();

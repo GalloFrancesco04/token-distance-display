@@ -8,48 +8,12 @@ Shows the distance between the selected token and any hovered token on the canva
 
 ## ✨ Features
 
-### Real-Time Distance Display
-
-- Automatic distance calculation when hovering over tokens
-- Shows distance above or below the hovered token
-- Clean, readable text with customizable font size
-- Real-time updates as you move around the canvas
-
-### 3D Distance Calculation
-
-- Accurate horizontal distance measurement
-- Includes elevation differences for 3D distance
-- Pythagorean theorem for true spatial distance
-- Works with any grid type (square, hex, gridless)
-
-### Flexible Display Options
+### Display Options
 
 - Multiple unit systems: feet, meters, or grid squares
 - Adjustable label position (above/below token)
 - Customizable font size (10-48px)
 - Toggle on/off without disabling the module
-
-## 🚀 Installation
-
-### Method 1: Module Browser (Recommended)
-
-1. Open Foundry VTT and go to the Game Worlds tab
-2. Select your world and click **Manage Modules**
-3. Click **Install Module** and search for "Token Distance Display"
-4. Click **Install** and then **Enable**
-
-### Method 2: Manifest URL
-
-1. Copy this manifest URL: `https://raw.githubusercontent.com/GalloFrancesco04/TokenDistanceDisplay/main/module.json`
-2. In Foundry: **Game Worlds** → **Manage Modules** → **Install Module**
-3. Paste the URL in the **Manifest URL** field
-4. Click **Install**
-
-### Method 3: Manual Installation
-
-1. Download the latest release from [GitHub Releases](https://github.com/GalloFrancesco04/TokenDistanceDisplay/releases)
-2. Extract to `Data/modules/token-distance-display/`
-3. Restart Foundry and enable the module
 
 ## 📖 Usage
 
@@ -62,16 +26,11 @@ Shows the distance between the selected token and any hovered token on the canva
 
 ### Distance Calculation
 
-- **Horizontal Distance**: Calculated using Foundry's native grid measurement
+- **Horizontal Distance**: Measures from the edge of the source token to the nearest edge of the target token, plus one grid square (following D&D 5e measurement rules)
+  - Automatically accounts for token sizes (1x1, 2x2, 3x3, etc.)
+  - Formula: distance = gap between edges + 1 grid square
 - **Vertical Distance**: Uses token elevation values
 - **Total Distance**: 3D distance = √(horizontal² + vertical²)
-
-### Tips
-
-- Works with any token, including PCs, NPCs, and neutral tokens
-- Distance updates in real-time as tokens move
-- Label position and size can be customized in settings
-- Enable/disable anytime without affecting other modules
 
 ## ⚙️ Settings
 
@@ -92,7 +51,6 @@ This module is designed to work with any Foundry VTT game system:
 - **Foundry Version**: v13+ (verified on v13)
 - **Grid Types**: Square, hexagonal, and gridless
 - **Automatically adapts**: Uses Foundry's native measurement system
-- **No system-specific code**: Pure canvas and token API
 
 ## 🛠️ For Developers
 
@@ -138,23 +96,3 @@ The module listens to these Foundry hooks:
 ## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to:
-
-- Report bugs via [GitHub Issues](https://github.com/GalloFrancesco04/TokenDistanceDisplay/issues)
-- Submit feature requests
-- Open pull requests with improvements
-
-## 📝 Changelog
-
-### v1.0.0 (Current)
-
-- Initial release
-- Real-time distance display between tokens
-- 3D distance calculation with elevation support
-- Customizable units (feet, meters, squares)
-- Adjustable label position and font size
-- System-agnostic design
-- Full Foundry v13 compatibility
