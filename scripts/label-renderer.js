@@ -1,5 +1,7 @@
 // Label rendering and positioning
 
+import { CONFIG } from "./config.js";
+
 export class LabelRenderer {
   constructor() {
     this.label = null;
@@ -12,7 +14,7 @@ export class LabelRenderer {
    * @param {number} fontSize - Font size
    * @returns {PIXI.Text} Created label
    */
-  createLabel(text, fontSize = 16) {
+  createLabel(text, fontSize = CONFIG.DEFAULTS.FONT_SIZE) {
     const label = new PIXI.Text(text, {
       fontFamily: "Arial",
       fontSize: fontSize,
@@ -54,7 +56,7 @@ export class LabelRenderer {
 
     const bounds = token.bounds;
     const x = bounds.x + bounds.width / 2;
-    const offset = 10 + fontSize;
+    const offset = CONFIG.DEFAULTS.LABEL_OFFSET + fontSize;
     const y =
       position === "below"
         ? bounds.y + bounds.height + offset

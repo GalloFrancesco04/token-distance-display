@@ -7,6 +7,7 @@
  * @version 1.0.0
  */
 
+import { CONFIG } from "./config.js";
 import { DistanceCalculator } from "./distance-calculator.js";
 import { LabelRenderer } from "./label-renderer.js";
 import { Settings } from "./settings.js";
@@ -15,9 +16,9 @@ class TokenDistanceDisplay {
   constructor() {
     this.selectedToken = null;
     this.labelRenderer = new LabelRenderer();
-    this.isEnabled = true;
-    this.labelPosition = "above";
-    this.fontSize = 16;
+    this.isEnabled = CONFIG.DEFAULTS.ENABLED;
+    this.labelPosition = CONFIG.DEFAULTS.LABEL_POSITION;
+    this.fontSize = CONFIG.DEFAULTS.FONT_SIZE;
   }
 
   init() {
@@ -62,7 +63,8 @@ class TokenDistanceDisplay {
   _loadSettings() {
     try {
       this.labelPosition = Settings.get("labelPosition");
-      this.fontSize = Number(Settings.get("fontSize")) || 16;
+      this.fontSize =
+        Number(Settings.get("fontSize")) || CONFIG.DEFAULTS.FONT_SIZE;
     } catch (e) {
       console.warn("Token Distance Display | Error loading settings:", e);
     }

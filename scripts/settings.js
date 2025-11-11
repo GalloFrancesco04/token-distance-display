@@ -1,6 +1,6 @@
 // Module settings registration
 
-const MODULE_ID = "token-distance-display";
+import { CONFIG } from "./config.js";
 
 export class Settings {
   /**
@@ -8,20 +8,20 @@ export class Settings {
    * @param {TokenDistanceDisplay} module - Module instance for callbacks
    */
   static register(module) {
-    game.settings.register(MODULE_ID, "enabled", {
+    game.settings.register(CONFIG.MODULE_ID, "enabled", {
       name: "Enable distance display",
       hint: "Enable or disable distance display between tokens",
       scope: "client",
       config: true,
       type: Boolean,
-      default: true,
+      default: CONFIG.DEFAULTS.ENABLED,
       onChange: (value) => {
         module.isEnabled = value;
         if (!value) module.labelRenderer.hide();
       },
     });
 
-    game.settings.register(MODULE_ID, "units", {
+    game.settings.register(CONFIG.MODULE_ID, "units", {
       name: "Units",
       hint: "Measurement unit to display",
       scope: "world",
@@ -32,10 +32,10 @@ export class Settings {
         m: "Meters",
         sq: "Squares",
       },
-      default: "ft",
+      default: CONFIG.DEFAULTS.UNITS,
     });
 
-    game.settings.register(MODULE_ID, "labelPosition", {
+    game.settings.register(CONFIG.MODULE_ID, "labelPosition", {
       name: "Label position",
       hint: "Display the distance above or below the target token",
       scope: "client",
@@ -45,7 +45,7 @@ export class Settings {
         above: "Above",
         below: "Below",
       },
-      default: "above",
+      default: CONFIG.DEFAULTS.LABEL_POSITION,
       onChange: (value) => {
         module.labelPosition = value;
         if (module.labelRenderer.label) {
@@ -58,16 +58,16 @@ export class Settings {
       },
     });
 
-    game.settings.register(MODULE_ID, "fontSize", {
+    game.settings.register(CONFIG.MODULE_ID, "fontSize", {
       name: "Font size",
       hint: "Size of the text shown above/below the token",
       scope: "client",
       config: true,
       type: Number,
       range: { min: 10, max: 48, step: 1 },
-      default: 16,
+      default: CONFIG.DEFAULTS.FONT_SIZE,
       onChange: (value) => {
-        module.fontSize = Number(value) || 16;
+        module.fontSize = Number(value) || CONFIG.DEFAULTS.FONT_SIZE;
         if (module.labelRenderer.label) {
           const text = module.labelRenderer.label.text;
           module.labelRenderer.update(
@@ -86,6 +86,6 @@ export class Settings {
    * @returns {*} Setting value
    */
   static get(key) {
-    return game.settings.get(MODULE_ID, key);
+    return game.settings.get(CONFIG.MODULE_ID, key);
   }
 }
