@@ -1,7 +1,7 @@
 # Token Distance Display
 
-![Foundry Version](https://img.shields.io/badge/Foundry-v13-informational)
-![Latest Release](https://img.shields.io/badge/version-1.0.0-blue)
+![Foundry Version](https://img.shields.io/badge/Foundry-v13%20%7C%20v14-informational)
+![Latest Release](https://img.shields.io/github/v/release/GalloFrancesco04/token-distance-display)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 Shows the distance between the selected token and any hovered token on the canvas, including 3D distance calculation with elevation support.
@@ -39,7 +39,7 @@ Shows the distance between the selected token and any hovered token on the canva
 | **Enable distance display** | Client | Toggle the module on/off              | Enabled |
 | **Units**                   | World  | Display units (feet, meters, squares) | Meters  |
 | **Label position**          | Client | Position label above or below token   | Above   |
-| **Font size**               | Client | Text size (10-48px)                   | 16px    |
+| **Font size**               | Client | Text size (10-48px)                   | 30px    |
 
 ## 🎲 System Compatibility
 
@@ -48,7 +48,7 @@ Shows the distance between the selected token and any hovered token on the canva
 This module is designed to work with any Foundry VTT game system:
 
 - **Compatible with**: D&D 5e, Pathfinder, Starfinder, and any other system
-- **Foundry Version**: v13+ (verified on v13)
+- **Foundry Version**: v13+ (verified on v14)
 - **Grid Types**: Square, hexagonal, and gridless
 - **Automatically adapts**: Uses Foundry's native measurement system
 
@@ -58,17 +58,24 @@ This module is designed to work with any Foundry VTT game system:
 
 ```
 token-distance-display/
-├── module.json           # Module manifest
-├── README.md            # This file
-├── LICENSE              # MIT License
-├── .gitignore           # Git ignore rules
+├── module.json                     # Module manifest
 ├── scripts/
-│   └── main.js          # Main module logic
+│   ├── token-distance-display.js   # Entry point: hooks and display logic
+│   ├── distance-calculator.js      # Distance between two tokens
+│   ├── label-renderer.js           # The label on the canvas
+│   ├── settings.js                 # Module settings
+│   └── config.js                   # Default values
 ├── styles/
-│   └── main.css         # UI styling
-└── lang/
-    └── it.json          # Localization strings
+│   └── token-distance-display.css  # UI styling
+├── lang/
+│   └── en.json                     # Localization strings
+└── tests/                          # Run with `node --test`
 ```
+
+### Release
+
+1. Change `version` in `module.json` and merge to `main`.
+2. Push the matching tag (`v1.1.0` for version `1.1.0`). GitHub Actions builds the zip and creates the release.
 
 ### API Hooks
 
@@ -81,10 +88,10 @@ The module listens to these Foundry hooks:
 
 ### Key Methods
 
-- `calculateDistance(token1, token2)` - Computes 3D distance between tokens
-- `formatDistance(distance, token1, token2)` - Formats distance string with units
-- `showDistance(targetToken)` - Creates and displays the distance label
-- `hideDistanceLabel()` - Removes the label from canvas
+- `DistanceCalculator.calculate3DDistance(token1, token2)` - Computes 3D distance between tokens
+- `DistanceCalculator.formatDistance(distance, units)` - Formats distance string with units
+- `TokenDistanceDisplay.showDistance(targetToken)` - Creates and displays the distance label
+- `LabelRenderer.hide()` - Removes the label from canvas
 
 ### Technical Details
 
