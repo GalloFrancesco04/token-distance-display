@@ -26,11 +26,9 @@ Shows the distance between the selected token and any hovered token on the canva
 
 ### Distance Calculation
 
-- **Horizontal Distance**: Measures from the edge of the source token to the nearest edge of the target token, plus one grid square (following D&D 5e measurement rules)
-  - Automatically accounts for token sizes (1x1, 2x2, 3x3, etc.)
-  - Formula: distance = gap between edges + 1 grid square
-- **Vertical Distance**: Uses token elevation values
-- **Total Distance**: 3D distance = √(horizontal² + vertical²)
+- **On a grid**: Foundry's own measurement between the nearest grid spaces of the two tokens, so it follows the world's diagonal rule and accounts for token sizes and elevation
+- **Without a grid**: the gap between the token edges plus one space, combined with the elevation difference: √(horizontal² + vertical²)
+- **Units**: the distance is converted from the scene's grid units, with 5 ft = 1.5 m. A scene in other units (km, miles) keeps its own unit
 
 ## ⚙️ Settings
 
