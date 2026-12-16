@@ -23,7 +23,7 @@ export class Settings {
 
     game.settings.register(CONFIG.MODULE_ID, "units", {
       name: "Units",
-      hint: "Measurement unit to display",
+      hint: "Measurement unit to display. The distance is converted from the scene's grid units (5 ft = 1.5 m).",
       scope: "world",
       config: true,
       type: String,

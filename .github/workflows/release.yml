@@ -1,0 +1,30 @@
+name: Release Token Distance Display
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check that the tag matches module.json
+        run: test "$GITHUB_REF_NAME" = "v$(jq -r .version module.json)"
+
+      - name: Build release zip
+        run: |
+          zip -r token-distance-display.zip \
+            module.json README.md LICENSE \
+            scripts styles lang
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: token-distance-display.zip

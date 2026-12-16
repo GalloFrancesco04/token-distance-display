@@ -4,7 +4,6 @@
  *
  * @module TokenDistanceDisplay
  * @author GalloFrancesco04
- * @version 1.0.0
  */
 
 import { CONFIG } from "./config.js";
@@ -35,6 +34,17 @@ class TokenDistanceDisplay {
     Hooks.on("hoverToken", (token, hovered) =>
       this._onTokenHover(token, hovered)
     );
+    // Keep the label correct when a token moves or disappears under the pointer
+    Hooks.on("updateToken", () => this._refresh());
+    Hooks.on("deleteToken", (tokenDocument) => {
+      if (this.labelRenderer.lastToken?.document === tokenDocument)
+        this.labelRenderer.hide();
+    });
+  }
+
+  _refresh() {
+    if (this.labelRenderer.label)
+      this.showDistance(this.labelRenderer.lastToken);
   }
 
   _onTokenControl(token, controlled) {
@@ -62,6 +72,7 @@ class TokenDistanceDisplay {
 
   _loadSettings() {
     try {
+      this.isEnabled = Settings.get("enabled");
       this.labelPosition = Settings.get("labelPosition");
       this.fontSize =
         Number(Settings.get("fontSize")) || CONFIG.DEFAULTS.FONT_SIZE;

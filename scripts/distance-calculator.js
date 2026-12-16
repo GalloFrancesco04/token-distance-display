@@ -1,98 +1,79 @@
 // Distance calculation utilities
 
+// Feet in one unit. D&D rounds 5 ft to 1.5 m, so a meter is 10/3 ft, as in the dnd5e system.
+const FEET_PER_UNIT = { ft: 1, m: 10 / 3 };
+
+// The names a scene can give its grid units
+const UNIT_NAMES = {
+  ft: ["ft", "ft.", "foot", "feet", "'", "piede", "piedi"],
+  m: ["m", "m.", "mt", "meter", "meters", "metre", "metres", "metro", "metri"],
+};
+
 export class DistanceCalculator {
   /**
-   * Calculate horizontal distance between two tokens accounting for their sizes
+   * Calculate the distance between two tokens, from their nearest grid spaces and with elevation.
+   * On a grid this is Foundry's own measurement, so it follows the world's diagonal rule.
    * @param {Token} token1 - Source token
    * @param {Token} token2 - Target token
-   * @returns {number} Horizontal distance in grid units
-   */
-  static calculateHorizontalDistance(token1, token2) {
-    const gridSize = canvas.grid.size || 100;
-    const gridDistance = canvas.scene.grid.distance || 5;
-
-    // Calculate distance between token centers
-    const dx = token2.center.x - token1.center.x;
-    const dy = token2.center.y - token1.center.y;
-    const pixelDistance = Math.sqrt(dx * dx + dy * dy);
-    const centerToCenter = (pixelDistance / gridSize) * gridDistance;
-
-    // Get token sizes (in grid units)
-    const size1 = Math.max(
-      token1.document.width || 1,
-      token1.document.height || 1
-    );
-    const size2 = Math.max(
-      token2.document.width || 1,
-      token2.document.height || 1
-    );
-
-    // Calculate gap between edges
-    const edgeDistance =
-      centerToCenter - (size1 / 2) * gridDistance - (size2 / 2) * gridDistance;
-
-    // Add 1 grid square for D&D 5e style measurement
-    return Math.max(0, edgeDistance + gridDistance);
-  }
-
-  /**
-   * Calculate vertical distance between two tokens using elevation
-   * @param {Token} token1 - Source token
-   * @param {Token} token2 - Target token
-   * @returns {number} Vertical distance
-   */
-  static calculateVerticalDistance(token1, token2) {
-    const elevation1 = this.getTokenElevation(token1);
-    const elevation2 = this.getTokenElevation(token2);
-    return Math.abs(elevation1 - elevation2);
-  }
-
-  /**
-   * Calculate 3D distance between two tokens
-   * @param {Token} token1 - Source token
-   * @param {Token} token2 - Target token
-   * @returns {number} Total 3D distance
+   * @returns {number} Distance in the scene's grid units
    */
   static calculate3DDistance(token1, token2) {
-    const horizontal = this.calculateHorizontalDistance(token1, token2);
-    const vertical = this.calculateVerticalDistance(token1, token2);
+    if (canvas.grid.isGridless) return this.calculateGridless(token1, token2);
 
-    if (vertical === 0) return horizontal;
-
-    return Math.sqrt(Math.pow(horizontal, 2) + Math.pow(vertical, 2));
+    const spaces1 = token1.document.getOccupiedGridSpaceOffsets();
+    const spaces2 = token2.document.getOccupiedGridSpaceOffsets();
+    let nearest = Infinity;
+    for (const a of spaces1) {
+      for (const b of spaces2) {
+        nearest = Math.min(nearest, canvas.grid.measurePath([a, b]).distance);
+      }
+    }
+    return nearest;
   }
 
   /**
-   * Get token elevation with fallback
-   * @param {Token} token - Token to get elevation from
-   * @returns {number} Token elevation
+   * Calculate the distance between two tokens on a scene without a grid:
+   * the gap between their edges plus one space, so that adjacent tokens are one space apart.
+   * @param {Token} token1 - Source token
+   * @param {Token} token2 - Target token
+   * @returns {number} Distance in the scene's grid units
    */
-  static getTokenElevation(token) {
-    const raw = token?.document?.elevation ?? token?.elevation ?? 0;
-    const n = Number(raw);
-    return isNaN(n) ? 0 : n;
+  static calculateGridless(token1, token2) {
+    const { size, distance } = canvas.grid;
+    const radius = ({ document: d }) => Math.max(d.width, d.height) / 2;
+
+    const centerToCenter =
+      Math.hypot(
+        token2.center.x - token1.center.x,
+        token2.center.y - token1.center.y
+      ) / size;
+    const spaces = centerToCenter - radius(token1) - radius(token2) + 1;
+    const horizontal = Math.max(0, spaces) * distance;
+    const vertical = token2.document.elevation - token1.document.elevation;
+
+    return Math.hypot(horizontal, vertical);
   }
 
   /**
-   * Format distance for display
-   * @param {number} distance - Distance value
-   * @param {string} units - Unit type (ft, m, sq)
+   * Format distance for display, converted from the scene's units
+   * @param {number} distance - Distance in the scene's grid units
+   * @param {string} units - Unit to display (ft, m, sq)
    * @returns {string} Formatted distance string
    */
   static formatDistance(distance, units) {
-    const rounded = Math.round(distance);
+    const round = (n) => Math.round(n * 10) / 10;
+    const grid = canvas.scene.grid;
 
-    switch (units) {
-      case "ft":
-        return `${rounded} ft`;
-      case "m":
-        return `${rounded} m`;
-      case "sq":
-        return `${Math.ceil(
-          distance / (canvas.scene.grid.distance || 5)
-        )} squares`;
-      default:
-        return `${rounded}`;
-    }
+    if (units === "sq") return `${round(distance / grid.distance)} squares`;
+
+    const name = grid.units.trim().toLowerCase();
+    const from = Object.keys(UNIT_NAMES).find((unit) =>
+      UNIT_NAMES[unit].includes(name)
+    );
+    // A unit we cannot convert (km, hexes, none) stays as the scene names it
+    if (!from) return `${round(distance)} ${grid.units}`.trim();
+
+    const converted = (distance * FEET_PER_UNIT[from]) / FEET_PER_UNIT[units];
+    return `${round(converted)} ${units}`;
   }
 }
