@@ -4,7 +4,6 @@
  *
  * @module TokenDistanceDisplay
  * @author GalloFrancesco04
- * @version 1.0.0
  */
 
 import { CONFIG } from "./config.js";
@@ -62,6 +61,7 @@ class TokenDistanceDisplay {
 
   _loadSettings() {
     try {
+      this.isEnabled = Settings.get("enabled");
       this.labelPosition = Settings.get("labelPosition");
       this.fontSize =
         Number(Settings.get("fontSize")) || CONFIG.DEFAULTS.FONT_SIZE;
